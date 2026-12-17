@@ -7,7 +7,7 @@ const CONFIG = {
 };
 
 const SHIRT_SIZES = ['S', 'M', 'L', 'XL', '2XL'];
-const CART_STORAGE_KEY = 'tar_matsuri_cart_v1';
+const CART_STORAGE_KEY = 'tar_matsuri_cart_v2';
 
 const SECTIONS = [
   {
@@ -49,8 +49,8 @@ const SECTIONS = [
   {
     id: 'keychains',
     title: '🔑 Keychains',
-    price: 10,
-    priceLabel: 'RM 10 each',
+    price: 8,
+    priceLabel: 'RM 8 each',
     colsDesktop: 4,
     aspect: 'media--4x5',
     kind: 'standard',
@@ -68,8 +68,8 @@ const SECTIONS = [
   {
     id: 'standees',
     title: '🌟 Acrylic Standees',
-    price: 25,
-    priceLabel: 'RM 25 each',
+    price: 18,
+    priceLabel: 'RM 18 each',
     colsDesktop: 4,
     aspect: 'media--4x5',
     kind: 'standard',
@@ -83,8 +83,8 @@ const SECTIONS = [
   {
     id: 'totebags',
     title: '🛍️ Tote Bags',
-    price: 25,
-    priceLabel: 'RM 25 each',
+    price: 30,
+    priceLabel: 'RM 30 each',
     colsDesktop: 3,
     aspect: 'media--1x1',
     kind: 'tote',
@@ -397,12 +397,15 @@ function renderLightbox() {
   const item = section.items[state.lightbox.index];
   const isBack = Boolean(item.backImg && state.lightbox.face === 'back');
 
+  const imgEl = document.getElementById('lightbox-img');
+  imgEl.classList.remove('zoomed');
+  imgEl.src = isBack ? item.backImg : item.img;
+  imgEl.alt = item.name;
+
   document.getElementById('lightbox-counter').textContent = `${state.lightbox.index + 1} / ${section.items.length}`;
-  document.getElementById('lightbox-img').src = isBack ? item.backImg : item.img;
-  document.getElementById('lightbox-img').alt = item.name;
   document.getElementById('lightbox-title').textContent = isBack ? `${item.name} — Back` : item.name;
   document.getElementById('lightbox-subtitle').textContent =
-    item.subtitle || `${section.title.replace(/^[^\w]+/, '').trim()} • Tap arrows to browse`;
+    item.subtitle || 'Tap photo to zoom in • Use arrows to browse';
   document.getElementById('lightbox-price').textContent = item.previewOnly
     ? 'Reference'
     : `RM ${section.price}`;
@@ -732,6 +735,9 @@ function init() {
   document.getElementById('lightbox-flip-btn').addEventListener('click', () => {
     state.lightbox.face = state.lightbox.face === 'front' ? 'back' : 'front';
     renderLightbox();
+  });
+  document.getElementById('lightbox-img').addEventListener('click', (e) => {
+    e.currentTarget.classList.toggle('zoomed');
   });
 
   const stage = document.getElementById('lightbox-stage');

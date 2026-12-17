@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TAR-Matsuri 2.0 Merch Preorder</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-badge">TAR-MATSURI 2.0</span>
+          <h1>Merch Preorder Shop</h1>
+          <p class="brand-sub">Official Preorder • Booth Pickup</p>
+        </div>
+        <button type="button" id="header-cart-btn" class="header-cart-btn" aria-label="Open cart">
+          <span>🛒</span>
+          <span id="header-cart-count" class="cart-pill-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <h2>Browse &amp; Preorder Official Merch</h2>
+            <p>
+              Tap any photo to zoom in-page with zero redirects. Pay via DuitNow at checkout and
+              collect at our booth on event day.
+            </p>
+          </div>
+          <div class="hero-chips">
+            <span class="chip">🔍 Tap photo to zoom</span>
+            <span class="chip">💳 DuitNow Checkout</span>
+            <span class="chip">🎪 Event Day Booth Pickup</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="cat-nav" aria-label="Merch categories">
+      <div class="container cat-nav-inner" id="category-tabs">
+        <button type="button" class="cat-tab active" data-cat="all">All</button>
+        <button type="button" class="cat-tab" data-cat="tshirts">👕 T-Shirts</button>
+        <button type="button" class="cat-tab" data-cat="badges">✨ Badges</button>
+        <button type="button" class="cat-tab" data-cat="keychains">🔑 Keychains</button>
+        <button type="button" class="cat-tab" data-cat="standees">🌟 Standees</button>
+        <button type="button" class="cat-tab" data-cat="totebags">🛍️ Tote Bags</button>
+      </div>
+    </nav>
+
+    <main class="container catalog-main" id="catalog"></main>
+
+    <div class="cart-bar" id="cart-bar" hidden>
+      <div class="container cart-bar-inner">
+        <div class="cart-bar-summary">
+          <span id="cart-bar-count" class="cart-bar-count">0 items</span>
+          <strong id="cart-bar-total" class="cart-bar-total">RM 0</strong>
+        </div>
+        <button type="button" id="cart-bar-checkout" class="btn-primary">Checkout →</button>
+      </div>
+    </div>
+
+    <!-- In-Page Image Lightbox Modal -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Product image zoom"
+      hidden
+    >
+      <div class="lightbox-backdrop" data-close-lightbox></div>
+      <div class="lightbox-dialog">
+        <div class="lightbox-top">
+          <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
+          <div class="lightbox-top-actions">
+            <button type="button" id="lightbox-flip-btn" class="lightbox-flip-btn" hidden>
+              Show Back
+            </button>
+            <button
+              type="button"
+              id="lightbox-close"
+              class="lightbox-close"
+              aria-label="Close zoom"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+        <div class="lightbox-stage" id="lightbox-stage">
+          <button type="button" id="lightbox-prev" class="lightbox-nav prev" aria-label="Previous">
+            ‹
+          </button>
+          <div class="lightbox-img-wrap">
+            <img id="lightbox-img" src="" alt="" />
+          </div>
+          <button type="button" id="lightbox-next" class="lightbox-nav next" aria-label="Next">
+            ›
+          </button>
+        </div>
+        <div class="lightbox-bottom">
+          <div class="lightbox-meta">
+            <strong id="lightbox-title"></strong>
+            <span id="lightbox-subtitle"></span>
+          </div>
+          <span id="lightbox-price" class="lightbox-price"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-Page Checkout Modal -->
+    <div
+      class="modal"
+      id="checkout-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Preorder checkout"
+      hidden
+    >
+      <div class="modal-backdrop" data-close-checkout></div>
+      <div class="modal-sheet">
+        <div id="checkout-form-view">
+          <div class="modal-header">
+            <div>
+              <h2>Checkout</h2>
+              <p class="modal-sub">Review items, enter pickup details &amp; upload DuitNow proof</p>
+            </div>
+            <button
+              type="button"
+              id="checkout-close"
+              class="icon-close"
+              aria-label="Close checkout"
+            >
+              ✕
+            </button>
+          </div>
+
+          <form id="checkout-form" class="modal-body" novalidate>
+            <section class="checkout-section">
+              <div class="section-row-head">
+                <h3>1. Your Items</h3>
+                <button type="button" id="clear-cart-btn" class="link-danger">Clear all</button>
+              </div>
+              <div id="checkout-items" class="checkout-items"></div>
+              <div class="checkout-total-row">
+                <span>Total to Pay</span>
+                <strong id="checkout-total-rm" class="total-amount">RM 0</strong>
+              </div>
+            </section>
+
+            <section class="checkout-section">
+              <h3>2. Buyer Details (For Booth Pickup)</h3>
+              <div class="field-group">
+                <label for="buyer-name">Full Name <span class="req">*</span></label>
+                <input
+                  id="buyer-name"
+                  name="fullName"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Enter your full name"
+                />
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="buyer-student-id">Student ID <span class="opt">(Optional)</span></label>
+                  <input
+                    id="buyer-student-id"
+                    name="studentId"
+                    type="text"
+                    placeholder="e.g. 2508578"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="buyer-phone">Phone / WhatsApp <span class="req">*</span></label>
+                  <input
+                    id="buyer-phone"
+                    name="phoneNumber"
+                    type="tel"
+                    required
+                    autocomplete="tel"
+                    placeholder="+60 12-345 6789"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <section class="checkout-section">
+              <h3>3. DuitNow Payment &amp; Receipt</h3>
+              <div class="payment-card">
+                <div class="payment-amount-banner">
+                  <span>Amount to Transfer</span>
+                  <strong id="payment-total-rm">RM 0</strong>
+                </div>
+                <div class="qr-wrap">
+                  <img
+                    id="duitnow-qr-img"
+                    src="./images/duitnow-qr-placeholder.svg"
+                    alt="DuitNow QR Code"
+                  />
+                </div>
+                <p class="payment-instructions">
+                  Account Name: <strong id="club-account-name">[Club Account Name]</strong><br />
+                  Put your <strong>Student ID</strong> (or Name) as the payment reference. Paid
+                  orders must be collected at our booth on event day.
+                </p>
+              </div>
+
+              <div class="field-group">
+                <label for="receipt-input">
+                  Upload DuitNow Payment Receipt <span class="req">*</span>
+                </label>
+                <label class="upload-box" for="receipt-input">
+                  <input
+                    id="receipt-input"
+                    name="receipt"
+                    type="file"
+                    accept="image/*,.pdf"
+                    required
+                  />
+                  <span id="upload-prompt" class="upload-prompt">
+                    📎 Tap to choose screenshot or PDF
+                  </span>
+                </label>
+                <div id="receipt-preview" class="receipt-preview" hidden>
+                  <img id="receipt-thumb" alt="Receipt preview" hidden />
+                  <div class="receipt-file-meta">
+                    <strong id="receipt-filename"></strong>
+                    <span id="receipt-status">Ready to upload</span>
+                  </div>
+                  <button type="button" id="remove-receipt-btn" class="link-danger">Remove</button>
+                </div>
+              </div>
+            </section>
+
+            <div id="checkout-error" class="form-error" role="alert" hidden></div>
+
+            <div class="modal-footer">
+              <button type="submit" id="submit-order-btn" class="btn-primary btn-full">
+                Place Preorder • RM 0
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="checkout-success-view" class="success-view" hidden>
+          <div class="success-badge">✓</div>
+          <h2>Preorder Received!</h2>
+          <p class="success-sub">
+            Your order &amp; DuitNow receipt have been recorded. Please bring your
+            <strong>Student ID</strong> or <strong>Phone Number</strong> to our booth on event day
+            for pickup.
+          </p>
+          <div class="success-card" id="success-summary"></div>
+          <button type="button" id="order-more-btn" class="btn-primary btn-full">
+            Order More Merch
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
